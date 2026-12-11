@@ -44,4 +44,39 @@ test("évalue correctement la fenêtre de passage", () => {
 test("rejette une trame v1 tronquée sans champ TEMP", () => {
   const res = parseTelemetryFrame("SAT1|BAT:80|MODE:NOMINAL");
   assert.equal(res.valid, false);
- });
+});
+
+test("rejette une trame tronquée sans champ BAT", () => {
+  const res = parseTelemetryFrame("SAT1|TEMP:22|MODE:NOMINAL");
+  assert.equal(res.valid, false);
+});
+
+test("rejette une trame avec BAT ou TEMP vide ou non numérique", () => {
+  assert.equal(
+    parseTelemetryFrame("SAT1|BAT:abc|TEMP:22|MODE:NOMINAL").valid,
+    false
+  );
+  assert.equal(
+    parseTelemetryFrame("SAT1|BAT:|TEMP:22|MODE:NOMINAL").valid,
+    false
+  );
+  assert.equal(
+    parseTelemetryFrame("SAT1|BAT:80|TEMP:xyz|MODE:NOMINAL").valid,
+    false
+  );
+});
+
+test("vérifie les bornes des seuils d'alerte BAT et TEMP", () => {
+  assert.equal(
+    parseTelemetryFrame("SAT1|BAT:20|TEMP:45|MODE:NOMINAL").alert,
+    false
+  );
+  assert.equal(
+    parseTelemetryFrame("SAT1|BAT:19|TEMP:20|MODE:SAFE").alert,
+    true
+  );
+  assert.equal(
+    parseTelemetryFrame("SAT1|BAT:80|TEMP:46|MODE:NOMINAL").alert,
+    true
+  );
+});
