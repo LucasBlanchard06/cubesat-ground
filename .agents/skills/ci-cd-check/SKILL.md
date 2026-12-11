@@ -12,11 +12,13 @@ Procédure de validation locale reproduisant les contrôles du workflow `.github
 
 1. Job `test-and-verify` (déclenché sur `push` et `pull_request` vers `main`) :
    - `npm ci`
-   - `npm run test:unit`
+   - `npm run test:coverage` (unitaires + LCOV + badge SVG + rapport HTML)
    - `npx playwright install --with-deps --only-shell chromium`
    - `npm run test:e2e`
-2. Job `deploy-pages` (déclenché uniquement sur `push` vers `main` si `test-and-verify` réussit) :
-   - Empaquette et déploie uniquement le répertoire `src/` sur GitHub Pages.
+2. Job `publish-coverage-badge` (déclenché sur `push` vers `main` si `test-and-verify` réussit) :
+   - Publie le badge SVG (`badges/coverage.svg`) et le rapport HTML sur la branche `gh-pages`.
+3. Job `deploy-pages` (déclenché uniquement sur `push` vers `main` si `test-and-verify` réussit) :
+   - Empaquette et déploie `src/` (et le rapport dans `/coverage/`) sur GitHub Pages.
 
 ## Étapes de contrôle local
 

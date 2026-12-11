@@ -7,7 +7,7 @@ on:
     branches: ["main"]
   workflow_dispatch:
 
-# Permissions minimales par défaut ; Pages n'est élevé que sur le job de déploiement
+# Permissions minimales par défaut ; chaque job élève uniquement ce dont il a besoin
 permissions:
   contents: read
 
@@ -35,12 +35,19 @@ jobs:
       - name: Installer les dépendances npm
         run: npm ci
 
-      - name: Exécuter les tests unitaires
-        run: npm run test:unit
+      - name: Exécuter les tests unitaires avec couverture
+        run: npm run test:coverage
+
+      - name: Publier le rapport et le badge de couverture en artefact
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: coverage/report/
+          retention-days: 7
 
       - name: Installer Chromium (headless shell) et ses dépendances
         run: npx playwright install --with-deps --only-shell chromium
-        
+
       - name: Exécuter les tests fonctionnels (E2E)
         run: npm run test:e2e
 
@@ -51,6 +58,34 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  publish-coverage-badge:
+    needs: test-and-verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: "gh-pages-badge"
+      cancel-in-progress: false
+    steps:
+      - name: Récupérer les sources
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Récupérer le rapport et le badge de couverture
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage-report
+          path: coverage-report
+
+      - name: Publier le badge et le rapport de couverture sur la branche gh-pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: coverage-report
 
   deploy-pages:
     needs: test-and-verify
@@ -74,13 +109,22 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Préparer le répertoire de publication (src/)
+        run: mkdir -p _site && cp -r src/. _site/
+
+      - name: Récupérer le rapport de couverture
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage-report
+          path: _site/coverage
+
       - name: Configurer GitHub Pages
         uses: actions/configure-pages@v6
 
-      - name: Empaqueter les fichiers statiques (src/)
+      - name: Empaqueter les fichiers statiques (_site/)
         uses: actions/upload-pages-artifact@v5
         with:
-          path: "src"
+          path: "_site"
 
       - name: Déployer sur GitHub Pages
         id: deployment
