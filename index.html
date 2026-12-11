@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Couverture de tests — CubeSat 3U Station Sol</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+      body { max-width: 880px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+      header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+      .meta { color: #666; font-size: 0.9rem; }
+      .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+      .card { border: 1px solid #d0d7de; border-radius: 8px; padding: 1rem; }
+      .card strong { display: block; font-size: 1.5rem; margin-top: 0.25rem; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid #d0d7de; }
+      td.num { text-align: right; font-weight: 600; }
+      .bar-wrap { width: 140px; height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+      .bar { height: 100%; border-radius: 999px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Couverture des tests — CubeSat 3U</h1>
+        <p class="meta">Branche : <code>main</code> · Commit : <code>09b1482</code> · Généré : 2026-12-11T15:13:37.773Z</p>
+      </div>
+      <img src="./badges/coverage.svg" alt="Test Coverage 92%" />
+    </header>
+
+    <section class="summary">
+      <div class="card">
+        <span>Couverture globale (lignes)</span>
+        <strong style="color: #4c1;">92%</strong>
+      </div>
+      <div class="card">
+        <span>Lignes couvertes</span>
+        <strong>69 / 75</strong>
+      </div>
+      <div class="card">
+        <span>Fichiers analysés</span>
+        <strong>1</strong>
+      </div>
+    </section>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Fichier</th>
+          <th>Lignes</th>
+          <th>Progression</th>
+          <th style="text-align: right;">Couverture</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>src/telemetry.js</code></td>
+          <td>69 / 75</td>
+          <td>
+            <div class="bar-wrap" aria-label="92%">
+              <div class="bar" style="width: 92.0%; background: #4c1;"></div>
+            </div>
+          </td>
+          <td class="num">92%</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>
